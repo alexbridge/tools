@@ -12,6 +12,8 @@ apt-git:
 	ansible-playbook apt/apt-git.yml --ask-become-pass
 user-local:
 	ansible-playbook user/user-local.yml --ask-become-pass
+user-local-env:
+	ansible-playbook user/user-local.yml --ask-become-pass --tags env
 user-git:
 	ansible-playbook user/user-git.yml --ask-become-pass
 user-git-aliases:

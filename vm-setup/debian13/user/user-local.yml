@@ -165,6 +165,41 @@
           alias ppdd='cd /home/projects; f=$(find . -maxdepth 6 -type d -not -path "." | has_dot_git_nested | fzf); [[ -n "${f}" ]] && cd "$(pwd)/${f}"'
       become_user: "{{ current_user }}"
 
+    # --- env file: user-owned env vars, never overwritten ---
+    - name: Ensure ~/.config exists
+      file:
+        path: "/home/{{ current_user }}/.config"
+        state: directory
+        owner: "{{ current_user }}"
+        group: "{{ current_user }}"
+        mode: "0755"
+      tags: env
+
+    # force: false keeps the vars already in the file on a re-run
+    - name: Create ~/.config/env.bash skeleton
+      copy:
+        dest: "/home/{{ current_user }}/.config/env.bash"
+        owner: "{{ current_user }}"
+        group: "{{ current_user }}"
+        mode: "0600"
+        force: false
+        content: |
+          # Environment variables for interactive bash, sourced from ~/.bashrc.
+          # Managed by hand; the playbook only creates this file when missing.
+
+          # export EXAMPLE_TOKEN=...
+      become_user: "{{ current_user }}"
+      tags: env
+
+    - name: Source ~/.config/env.bash from .bashrc
+      blockinfile:
+        path: "/home/{{ current_user }}/.bashrc"
+        marker: "# {mark} ANSIBLE MANAGED BLOCK - env file"
+        block: |
+          [ -r "$HOME/.config/env.bash" ] && . "$HOME/.config/env.bash"
+      become_user: "{{ current_user }}"
+      tags: env
+
     # --- bashrc: misc exports ---
     - name: Configure misc exports in .bashrc
       blockinfile:
