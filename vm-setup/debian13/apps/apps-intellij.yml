@@ -134,7 +134,8 @@
             /opt/current-idea .'
           alias kill-intellij='systemctl --user stop intellij.service 2>/dev/null; sudo pkill -9 -f idea; sudo pkill -9 -f java'
           alias restart-intellij='sudo pkill -9 -f idea; sudo pkill -9 -f java; intellij'
-      tags: [install, systemctl]
+          alias wintellij='"/mnt/c/Program Files/JetBrains/IntelliJ IDEA 2026.2.1/bin/idea64.exe" .'
+      tags: [install, systemctl, alias]
 
     - name: Clean up downloaded archive
       file:

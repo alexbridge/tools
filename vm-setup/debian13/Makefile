@@ -68,6 +68,8 @@ apps-intellij-app:
 	ansible-playbook apps/apps-intellij.yml --ask-become-pass --tags intellij
 apps-intellij-slice:
 	ansible-playbook apps/apps-intellij.yml --ask-become-pass --tags systemctl
+apps-intellij-alias:
+	ansible-playbook apps/apps-intellij.yml --ask-become-pass --tags alias
 apps-java21:
 	ansible-playbook apps/apps-java21.yml --ask-become-pass
 apps-sdkman:
